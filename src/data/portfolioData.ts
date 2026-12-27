@@ -33,7 +33,7 @@ export const hero = {
   credentials: '📚 M.S. & B.S. — Software Engineering',
   availability: site.availability,
   title: 'The interesting bugs show up later.',
-  lede: 'I\u2019m a software engineer in Des Moines. This page is the work: two case studies, the stack, and a way to get in touch.',
+  lede: 'I\u2019m a software engineer and data analyst in Des Moines. This page is the work: two case studies, the stack, and a way to get in touch.',
   primaryCta: { label: 'Pleck · SWE case study', href: '#pleck' },
   secondaryCta: { label: 'Iowa liquor · DA case study', href: '#iowa' },
 } as const
