@@ -68,7 +68,7 @@ export function IowaShowcase() {
       <div className="mx-auto max-w-5xl min-w-0">
         <RevealOnScroll>
           <p className="font-mono text-xs tracking-[0.18em] text-frost-1 uppercase">
-            DA case study
+            Data case study
           </p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-4xl font-medium tracking-tight whitespace-nowrap text-snow-0 sm:text-5xl">
