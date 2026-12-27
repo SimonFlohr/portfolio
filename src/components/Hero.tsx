@@ -123,6 +123,7 @@ export function Hero() {
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-snow-0/15 bg-polar-0/40 px-5 text-sm text-snow-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost-1"
               >
                 {hero.secondaryCta.label}
+                <ArrowRight className="size-4" aria-hidden />
               </MagneticLink>
             </div>
           </RevealOnScroll>
