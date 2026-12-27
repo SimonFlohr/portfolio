@@ -5,7 +5,7 @@ export const site = {
   url: 'https://simonflohr.dev',
   location: 'Des Moines, IA',
   workModes: ['Remote', 'Local'],
-  availability: 'Available for local and remote SWE Roles',
+  availability: 'Available for local and remote SWE/DA Roles',
   role: 'Software Engineer',
   roleFocus: ['Full-Stack', 'Frontend', 'Cloud'],
   email: 'simon@simonflohr.dev',
@@ -13,12 +13,13 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/simonflohr/',
   resumeHref: '/simon-flohr-resume.pdf',
   description:
-    'Software engineer in Des Moines. I built Pleck, a private family vault, and this site to show how it works.',
+    'Software engineer in Des Moines. I built Pleck, a private family vault, an Iowa wholesale liquor sales report, and this site.',
 } as const
 
 export const navItems = [
   { id: 'top', label: 'Top' },
   { id: 'pleck', label: 'Pleck' },
+  { id: 'iowa', label: 'Iowa liquor' },
   { id: 'site', label: 'This site' },
   { id: 'skills', label: 'Skills' },
   { id: 'journey', label: 'Journey' },
@@ -32,7 +33,7 @@ export const hero = {
   credentials: '📚 M.S. & B.S. — Software Engineering',
   availability: site.availability,
   title: 'The interesting bugs show up later.',
-  lede: 'I\u2019m a software engineer in Des Moines. This page is the work: a case study, the stack, and a way to get in touch.',
+  lede: 'I\u2019m a software engineer in Des Moines. This page is the work: two case studies, the stack, and a way to get in touch.',
   primaryCta: { label: 'Read the Pleck case study', href: '#pleck' },
   secondaryCta: { label: 'Get in touch', href: '#contact' },
 } as const
@@ -281,13 +282,191 @@ export const pleckTabs = [
 
 export type PleckTabId = (typeof pleckTabs)[number]['id']
 
+export const iowa = {
+  name: 'Iowa liquor sales',
+  repoName: 'iowa-liquor-sales-powerbi',
+  repoUrl: 'https://github.com/SimonFlohr/iowa-liquor-sales-powerbi',
+  tagline:
+    'Power BI & PostgreSQL star-schema analysis of 4.73M wholesale liquor order lines ($801.24M, 2025\u20132026)',
+  summary:
+    'Public Iowa Data Hub wholesale liquor exports from January 2025 through November 2026. 4,734,245 order lines, $801.24M in sales. I staged the CSVs in PostgreSQL, rebuilt them as a star schema, and built a two-page Power BI report stored as a .pbip project.',
+  desktopNote:
+    'There is no hosted demo. The report opens in Power BI Desktop from the .pbip in the GitHub repo. The screenshots below are the report and the model.',
+  stack: ['Power BI', 'PostgreSQL', 'SQL', 'DAX', 'Star Schema', 'Data Modeling', 'ETL'],
+} as const
+
+export const iowaHighlights = [
+  {
+    id: 'schema',
+    index: '01',
+    title: 'Stage in SQL, then star the model',
+    body: 'Raw CSVs went into an all-TEXT table in PostgreSQL 17. After profiling, they became seven tables: fact_sales plus dim_date, dim_store, dim_item, dim_vendor, dim_county, and dim_category. Foreign keys are enforced. The validate script matches staging at 0 missing rows and $0.00.',
+  },
+  {
+    id: 'quality',
+    index: '02',
+    title: 'Keep the dollars when a field is blank',
+    body: '4,210 rows had a missing or blank county, and 26 had a missing category. Those map to UNKNOWN dimension rows so the sales stay. 116 stores, 249 items, 4 categories, and 2 vendors had more than one name. DISTINCT ON, ordered by the latest order date, keeps one current row.',
+  },
+  {
+    id: 'dax',
+    index: '03',
+    title: 'Compare the same months',
+    body: '2026 in this extract ends November 30. Sales Prior Year uses CALCULATE, SAMEPERIODLASTYEAR, KEEPFILTERS, and EDATE so January\u2013November 2026 is not compared with a full 2025. Category Share % uses REMOVEFILTERS so the percentages still add to 100 after a year or county filter.',
+  },
+] as const
+
+export const iowaTabs = [
+  {
+    id: 'report',
+    index: '01',
+    label: 'Report pages',
+    kicker: 'Power BI',
+  },
+  {
+    id: 'model',
+    index: '02',
+    label: 'Star schema',
+    kicker: '7 tables',
+  },
+  {
+    id: 'quirks',
+    index: '03',
+    label: 'Data quirks',
+    kicker: 'SQL catches',
+  },
+] as const
+
+export type IowaTabId = (typeof iowaTabs)[number]['id']
+
+export const iowaReportPages = [
+  {
+    id: 'overview',
+    label: 'Executive Overview',
+    src: '/assets/iowa/executive-overview.webp',
+    srcSet:
+      '/assets/iowa/executive-overview-1200.webp 1200w, /assets/iowa/executive-overview.webp 1950w',
+    width: 1950,
+    height: 1094,
+    caption: 'Executive Overview',
+    alt: 'Power BI Executive Overview page with monthly sales versus prior year, top 10 categories, and top 10 counties.',
+  },
+  {
+    id: 'category',
+    label: 'Category & Geography',
+    src: '/assets/iowa/category-geography.webp',
+    srcSet:
+      '/assets/iowa/category-geography-1200.webp 1200w, /assets/iowa/category-geography.webp 1950w',
+    width: 1950,
+    height: 1094,
+    caption: 'Category & Geography',
+    alt: 'Power BI Category and Geography page with category performance, top 10 vendors, and top 10 stores.',
+  },
+] as const
+
+export type IowaReportPageId = (typeof iowaReportPages)[number]['id']
+
+export const iowaFindings = [
+  {
+    id: 'yoy',
+    title: '$376.4M, down 1.8%',
+    body: 'January\u2013November 2026 wholesale sales were $376.4M: 27 million bottles at $13.77 a bottle. The same months in 2025 were $383.2M. Both years peak in October.',
+  },
+  {
+    id: 'categories',
+    title: 'Three categories, 36% of sales',
+    body: 'In January\u2013November 2026, American Vodkas $59.0M (15.7%), Canadian Whiskies $40.8M (10.8%), and Straight Bourbon Whiskies $35.7M (9.5%) make up 36% of wholesale revenue.',
+  },
+  {
+    id: 'counties',
+    title: 'Polk County leads by 2.5x',
+    body: 'In January\u2013November 2026, Polk County is $88M. Linn is $33M and Scott is $24M. Polk does more than 2.5 times the wholesale sales of either.',
+  },
+  {
+    id: 'vendors',
+    title: 'Two vendors, about 39%',
+    body: 'In January\u2013November 2026, Diageo Americas ($75M) and Sazerac Company Inc ($72M) account for about 39% of statewide sales. The top 10 stores generate $55.9M, about 15% of sales in those months.',
+  },
+] as const
+
+export const iowaModel = {
+  src: '/assets/iowa/star-schema-model.webp',
+  srcSet:
+    '/assets/iowa/star-schema-model-1000.webp 1000w, /assets/iowa/star-schema-model.webp 1397w',
+  width: 1397,
+  height: 988,
+  caption: 'Star schema',
+  alt: 'Power BI star schema with fact_sales in the center and date, store, item, vendor, county, and category dimensions around it.',
+  reconcile: 'sql/04_validate_star_schema.sql compares the transformed model with staging.',
+  checks: [
+    { id: 'rows', label: 'Missing rows', value: '0' },
+    { id: 'delta', label: 'Dollar difference', value: '$0.00' },
+    { id: 'total', label: 'Matched total', value: '$801,242,575.15' },
+  ],
+  tables: [
+    {
+      name: 'fact_sales',
+      holds: 'Every wholesale order line, with sale_line_id and is_return',
+      rows: '4,734,245',
+    },
+    { name: 'dim_date', holds: 'Calendar from Jan 1, 2025 through Dec 31, 2026', rows: '730' },
+    { name: 'dim_item', holds: 'Unique liquor products', rows: '6,236' },
+    { name: 'dim_store', holds: 'Retail stores placing wholesale orders', rows: '2,418' },
+    { name: 'dim_vendor', holds: 'Liquor suppliers and distributors', rows: '259' },
+    {
+      name: 'dim_county',
+      holds: 'All 99 Iowa counties, plus an UNKNOWN row for missing records',
+      rows: '100',
+    },
+    { name: 'dim_category', holds: 'Spirit categories', rows: '45' },
+  ],
+} as const
+
+export const iowaQuirks = [
+  {
+    id: 'unknown',
+    index: '01',
+    title: 'A 100th county in a 99-county state',
+    body: '4,210 rows had a NULL or blank county_name, and 26 rows were missing category_name. They map to an UNKNOWN row in each dimension so foreign keys stay intact and the sales are not dropped.',
+  },
+  {
+    id: 'drift',
+    index: '02',
+    title: 'Names drift across two years',
+    body: '116 stores, 249 items, 4 categories, and 2 vendors had more than one spelling or an updated name. DISTINCT ON, ordered by the most recent order date, keeps one current record per ID.',
+  },
+  {
+    id: 'returns',
+    index: '03',
+    title: 'Returns stay. Duplicate lines get a key.',
+    body: 'All 4,156 negative-dollar return rows stay, flagged with is_return. invoice_id plus item_no is not unique: 3,691 pairs repeat, so every line gets a surrogate sale_line_id.',
+  },
+  {
+    id: 'invoice',
+    index: '04',
+    title: 'invoice_id changed meaning mid-extract',
+    body: 'Avg Order Value is $254.29 in 2025 and $3,216.40 in 2026. Through August 29, 2025, invoice_id is an 11-digit line key with one row per invoice. From September 1, 2025, it is an order key: 6 digits into September 14, 2026, then 7 digits from that day. 2025 averages 1.49 rows per invoice; 2026 averages 19.17. Year-over-year unit tracking uses Avg Price per Bottle instead of order value.',
+  },
+] as const
+
+export const iowaDax = {
+  measures:
+    'The model has 8 formatted DAX measures. Sales Prior Year and Sales YoY % keep the year-over-year comparison on the same months.',
+  priorYear:
+    'Sales Prior Year caps 2025 at EDATE(LastSaleDate, -12), which is 2025-11-30. CALCULATE, SAMEPERIODLASTYEAR, and KEEPFILTERS keep the comparison on the same months. Without that cap, comparing January\u2013November 2026 with all of 2025 shows a false \u221211.4% drop. The capped comparison is \u22121.8%.',
+  share:
+    'Category Share % uses REMOVEFILTERS on the category table inside CALCULATE, so category percentages still sum to 100.0% after a year or county filter.',
+  pages:
+    'Two report pages share a Year slicer. Sales YoY % uses conditional formatting for the up and down.',
+} as const
+
 export const portfolioMeta = {
   name: 'simonflohr.dev',
   url: site.url,
   repoName: 'portfolio',
   repoUrl: 'https://github.com/SimonFlohr/portfolio',
   summary:
-    'A Vite and React SPA. The Pleck section switches the reader, shows two feed loads, and walks the upload. ⌘K opens the command palette. The pre-push hook runs pnpm verify, and GitHub Actions runs the same script.',
+    'A Vite and React SPA. The Pleck section switches the reader, shows two feed loads, and walks the upload. The Iowa section switches report pages and the star schema. ⌘K opens the command palette. The pre-push hook runs pnpm verify, and GitHub Actions runs the same script.',
   stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Motion', 'GitHub Actions'],
   shortcuts: ['⌘K'],
   ci: {
@@ -306,7 +485,8 @@ export const skillGroups = [
       { name: 'JavaScript', detail: 'The browser upload code and the Node server.' },
       {
         name: 'SQL',
-        detail: 'The keyset query, the partial feed index, and the trigram index.',
+        detail:
+          'Iowa liquor staging and the star schema. Pleck\u2019s keyset query, feed index, and trigram index.',
       },
     ],
   },
@@ -314,7 +494,11 @@ export const skillGroups = [
     id: 'cloud',
     title: 'Cloud, data & ORM',
     items: [
-      { name: 'PostgreSQL', detail: 'Neon. pg_trgm for Dutch and English substring search.' },
+      {
+        name: 'PostgreSQL',
+        detail:
+          'Iowa liquor: TEXT staging, DISTINCT ON, foreign keys, 0-row reconciliation. Pleck: Neon and pg_trgm.',
+      },
       { name: 'Drizzle ORM', detail: 'Pleck\u2019s schema and queries.' },
       {
         name: 'AWS S3',
@@ -333,6 +517,11 @@ export const skillGroups = [
     items: [
       { name: 'React', detail: 'React 19 on this site. Pleck\u2019s UI is React.' },
       { name: 'Next.js 16', detail: 'App Router on Pleck. This site is Vite.' },
+      {
+        name: 'Power BI',
+        detail:
+          'Iowa liquor report. .pbip, DAX time intelligence, two pages, a synced Year slicer.',
+      },
       { name: 'Tailwind CSS', detail: 'Nord colors live in the theme in src/index.css.' },
       {
         name: 'Motion',
@@ -366,8 +555,8 @@ export const timeline = [
     id: 'systems',
     when: 'Now',
     title: 'Full-stack systems',
-    place: 'Pleck · simonflohr.dev',
-    body: 'Pleck keeps one family\u2019s photos and notes across the US and the Netherlands. The author\u2019s local date is written at insert, the feed uses a keyset cursor, and the browser uploads to S3 with a presigned URL.',
+    place: 'Pleck · Iowa liquor · simonflohr.dev',
+    body: 'Pleck keeps one family\u2019s photos and notes across the US and the Netherlands. The author\u2019s local date is written at insert, the feed uses a keyset cursor, and the browser uploads to S3 with a presigned URL. Iowa wholesale liquor sales sit in a PostgreSQL star schema and a Power BI report.',
   },
 ] as const
 
@@ -393,6 +582,7 @@ export const socialIcons = [
 
 export const socialLinks = [
   { id: 'pleck', label: 'pleck-web', href: pleck.repoUrl },
+  { id: 'iowa', label: 'iowa-liquor-sales-powerbi', href: iowa.repoUrl },
   { id: 'site', label: site.domain, href: site.url },
 ] as const
 
@@ -407,9 +597,16 @@ export const commands = [
   {
     id: 'jump-pleck',
     label: "Jump to 'Pleck'",
-    hint: 'Case study',
+    hint: 'SWE case study',
     kind: 'section',
     sectionId: 'pleck',
+  },
+  {
+    id: 'jump-iowa',
+    label: "Jump to 'Iowa liquor'",
+    hint: 'DA case study',
+    kind: 'section',
+    sectionId: 'iowa',
   },
   {
     id: 'jump-site',
@@ -446,6 +643,13 @@ export const commands = [
     hint: 'GitHub',
     kind: 'external',
     href: pleck.repoUrl,
+  },
+  {
+    id: 'open-iowa',
+    label: "Open 'iowa-liquor-sales-powerbi' on GitHub",
+    hint: 'GitHub',
+    kind: 'external',
+    href: iowa.repoUrl,
   },
   { id: 'resume', label: 'Download resume', hint: 'PDF', kind: 'download', href: site.resumeHref },
 ] as const

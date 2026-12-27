@@ -1,12 +1,14 @@
 # 🅿 Portfolio | ![Verify](https://img.shields.io/github/actions/workflow/status/SimonFlohr/portfolio/ci.yml?branch=main&label=Verify)
 
-> A one-page portfolio. The Pleck case study, the stack behind this site, and a way to get in touch.
+> A one-page portfolio. The Pleck case study, the Iowa liquor sales analysis, the stack behind this site, and a way to get in touch.
 
 ## 🧐 Why this exists
 
 I am a software engineer in Des Moines and this portfolio showcases my work.
 
-The case study discusses [Pleck](https://github.com/SimonFlohr/pleck-web), a private family vault I created. It switches the reader between Des Moines and Amsterdam, implements a keyset cursor, and walks a presigned S3 upload. Those interactions run in the browser from fixed examples. The app and its live demo stay in that other repo: [getpleck.com/demo](https://getpleck.com/demo).
+The first case study discusses [Pleck](https://github.com/SimonFlohr/pleck-web), a private family vault I created. It switches the reader between Des Moines and Amsterdam, implements a keyset cursor, and walks a presigned S3 upload. Those interactions run in the browser from fixed examples. The app and its live demo stay in that other repo: [getpleck.com/demo](https://getpleck.com/demo).
+
+The second case study discusses [Iowa wholesale liquor sales](https://github.com/SimonFlohr/iowa-liquor-sales-powerbi), a Power BI and PostgreSQL star-schema analysis of 4.73 million order lines. The report is a Power BI Desktop `.pbip` project, so this page shows the report and model screenshots and links to the GitHub repo.
 
 _sFlohr — the mark in the nav. The site is simonflohr.dev._
 

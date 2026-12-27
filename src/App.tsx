@@ -3,6 +3,7 @@ import { BackToTop } from './components/BackToTop'
 import { CommandPalette } from './components/CommandPalette'
 import { Contact } from './components/Contact'
 import { Hero } from './components/Hero'
+import { IowaShowcase } from './components/IowaShowcase'
 import { Navbar } from './components/Navbar'
 import { PleckShowcase } from './components/PleckShowcase'
 import { PortfolioMetaShowcase } from './components/PortfolioMetaShowcase'
@@ -18,6 +19,7 @@ function App() {
       <main>
         <Hero />
         <PleckShowcase />
+        <IowaShowcase />
         <PortfolioMetaShowcase />
         <SkillsBento />
         <Timeline />
