@@ -5,7 +5,7 @@ export const site = {
   url: 'https://simonflohr.dev',
   location: 'Des Moines, IA',
   workModes: ['Remote', 'Local'],
-  availability: 'Available for local and remote SWE/DA Roles',
+  availability: 'Available for local and remote SWE / Data roles',
   role: 'Software Engineer',
   roleFocus: ['Full-Stack', 'Frontend', 'Cloud'],
   email: 'simon@simonflohr.dev',
@@ -35,7 +35,7 @@ export const hero = {
   title: 'The interesting bugs show up later.',
   lede: 'I\u2019m a software engineer and data analyst in Des Moines. This page is the work: two case studies, the stack, and a way to get in touch.',
   primaryCta: { label: 'Pleck · SWE case study', href: '#pleck' },
-  secondaryCta: { label: 'Iowa liquor · DA case study', href: '#iowa' },
+  secondaryCta: { label: 'Iowa liquor · Data case study', href: '#iowa' },
 } as const
 
 export const pleck = {
@@ -488,6 +488,7 @@ export const skillGroups = [
         detail:
           'Iowa liquor staging and the star schema. Pleck\u2019s keyset query, feed index, and trigram index.',
       },
+      { name: 'Python', detail: 'Scripting, data work, and WGU coursework.' },
     ],
   },
   {
@@ -498,6 +499,11 @@ export const skillGroups = [
         name: 'PostgreSQL',
         detail:
           'Iowa liquor: TEXT staging, DISTINCT ON, foreign keys, 0-row reconciliation. Pleck: Neon and pg_trgm.',
+      },
+      {
+        name: 'Star schema & ELT',
+        detail:
+          '7-table star schema, SQL staging/deduplication, and exact row/dollar reconciliation across 4.73M rows.',
       },
       { name: 'Drizzle ORM', detail: 'Pleck\u2019s schema and queries.' },
       {
@@ -604,7 +610,7 @@ export const commands = [
   {
     id: 'jump-iowa',
     label: "Jump to 'Iowa liquor'",
-    hint: 'DA case study',
+    hint: 'Data case study',
     kind: 'section',
     sectionId: 'iowa',
   },
