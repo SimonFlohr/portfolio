@@ -34,8 +34,8 @@ export const hero = {
   availability: site.availability,
   title: 'The interesting bugs show up later.',
   lede: 'I\u2019m a software engineer in Des Moines. This page is the work: two case studies, the stack, and a way to get in touch.',
-  primaryCta: { label: 'Read the Pleck case study', href: '#pleck' },
-  secondaryCta: { label: 'Get in touch', href: '#contact' },
+  primaryCta: { label: 'Pleck · SWE case study', href: '#pleck' },
+  secondaryCta: { label: 'Iowa liquor · DA case study', href: '#iowa' },
 } as const
 
 export const pleck = {
