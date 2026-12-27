@@ -12,7 +12,7 @@ const layers = [
   {
     id: 'content',
     title: 'Content',
-    body: 'The copy and the Pleck examples live in portfolioData.ts. Each section reads that file.',
+    body: 'The copy, the Pleck examples, and the Iowa liquor figures live in portfolioData.ts. Each section reads that file.',
   },
   {
     id: 'delivery',

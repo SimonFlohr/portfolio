@@ -17,6 +17,7 @@ const skillTone: Record<SkillName, string> = {
   Clerk: 'bg-aurora-yellow/10 text-aurora-yellow ring-aurora-yellow/30',
   React: 'bg-frost-1/15 text-frost-1 ring-frost-1/40',
   'Next.js 16': 'bg-snow-0/10 text-snow-0 ring-snow-0/30',
+  'Power BI': 'bg-aurora-yellow/20 text-aurora-yellow ring-aurora-yellow/45',
   'Tailwind CSS': 'bg-frost-0/20 text-frost-0 ring-frost-0/45',
   Motion: 'bg-aurora-purple/20 text-aurora-purple ring-aurora-purple/45',
   'GitHub Actions': 'bg-aurora-red/10 text-aurora-red ring-aurora-red/35',
@@ -46,7 +47,7 @@ export function SkillsBento() {
             Languages, data, practice
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-snow-2">
-            What Pleck and this site are built with.
+            What Pleck, the Iowa liquor report, and this site are built with.
           </p>
         </RevealOnScroll>
 

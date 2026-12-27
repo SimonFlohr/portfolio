@@ -83,7 +83,9 @@ export function PleckShowcase() {
     <section id="pleck" className="border-t border-snow-0/10 px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-5xl min-w-0">
         <RevealOnScroll>
-          <p className="font-mono text-xs tracking-[0.18em] text-frost-1 uppercase">Case study</p>
+          <p className="font-mono text-xs tracking-[0.18em] text-frost-1 uppercase">
+            SWE case study
+          </p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h2 className="text-4xl font-medium tracking-tight text-snow-0 sm:text-5xl">
